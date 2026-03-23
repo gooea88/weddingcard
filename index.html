@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구교렬 ♥ 김지숙 결혼합니다</title>
+  <meta name="description" content="구교렬 김지숙 결혼식에 초대합니다." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <style>
+    :root{
+      --ink:#2b2421; --muted:#7d726c; --line:rgba(78,59,48,.12);
+      --accent:#b9917b; --shadow:0 18px 60px rgba(70,50,40,.08); --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--ink);
+      background: radial-gradient(circle at top, rgba(185,145,123,.12), transparent 28%), linear-gradient(180deg,#fbf7f3 0%, #f4eee8 100%);
+      font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.7; word-break:keep-all;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(calc(100% - 28px), var(--max)); margin:0 auto}
+    .topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(251,247,243,.76);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0}
+    .brand{font-size:14px;letter-spacing:.18em;color:var(--muted)}
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+    .nav-links a{font-size:14px;color:var(--muted);padding:8px 12px;border-radius:999px;transition:.18s ease}
+    .nav-links a:hover{background:rgba(185,145,123,.10);color:var(--ink)}
+    .hero{min-height:100svh;display:grid;align-items:center;padding:40px 0 28px}
+    .hero-card{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;background:rgba(255,253,251,.82);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow);border-radius:36px;padding:24px;overflow:hidden}
+    .hero-photo{min-height:720px;border-radius:28px;position:relative;overflow:hidden;background:#ddd;display:flex;align-items:flex-end;isolation:isolate}
+    .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;animation:heroFade 18s infinite;transform:scale(1.03)}
+    .hero-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(20,18,17,.06), rgba(20,18,17,.16))}
+    .hero-slide.s1{background-image:url('images/groom1.jpg');animation-delay:0s}
+    .hero-slide.s2{background-image:url('images/groom2.jpg');animation-delay:6s}
+    .hero-slide.s3{background-image:url('images/couple_bw_flowers.jpg');animation-delay:12s}
+    @keyframes heroFade{0%{opacity:0}6%{opacity:1}28%{opacity:1}34%{opacity:0}100%{opacity:0}}
+    .photo-overlay{width:100%;padding:34px 28px;color:#fff;background:linear-gradient(180deg, rgba(20,18,17,0), rgba(20,18,17,.58));position:relative;z-index:2}
+    .eyebrow{font-size:14px;letter-spacing:.22em;text-transform:uppercase;opacity:.9;margin-bottom:10px}
+    .couple{font-size:54px;line-height:1.1;margin:0 0 14px;font-weight:400}
+    .hero-copy{display:flex;flex-direction:column;justify-content:center;padding:12px 8px}
+    .date-badge{display:inline-flex;align-items:center;gap:8px;width:max-content;padding:10px 16px;border-radius:999px;background:rgba(185,145,123,.12);color:#6d5649;font-size:14px;font-weight:700;margin-bottom:18px}
+    .title{font-size:48px;line-height:1.24;margin:0 0 18px;font-weight:400}
+    .desc{color:var(--muted);font-size:17px;margin:0 0 26px}
+    .info-list{display:grid;gap:14px;margin:0 0 28px;padding:22px;border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.55)}
+    .info-item{display:grid;grid-template-columns:84px 1fr;gap:12px}
+    .info-item .label{color:var(--muted);font-size:14px}
+    .info-item .value{font-size:16px;font-weight:700}
+    .buttons{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{appearance:none;border:none;cursor:pointer;padding:14px 18px;border-radius:16px;font-size:15px;font-weight:700;transition:.18s ease;text-align:center;font-family:inherit}
+    .btn-primary{background:var(--ink);color:white;box-shadow:0 10px 24px rgba(43,36,33,.12)}
+    section{padding:86px 0}
+    .section-head{margin-bottom:28px}
+    .section-head.center{text-align:center}
+    .kicker{color:var(--accent);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+    h2{margin:0 0 12px;font-size:40px;font-weight:400;line-height:1.24}
+    .sub{margin:0;color:var(--muted);font-size:16px}
+    .card{background:rgba(255,253,251,.84);border:1px solid rgba(255,255,255,.72);box-shadow:var(--shadow);border-radius:32px;padding:34px}
+    .intro-poem{max-width:760px;margin:0 auto;text-align:center;font-size:30px;line-height:1.95}
+    .intro-poem strong{font-weight:700;color:#6f5547}
+    .heart-feature{border-radius:28px;overflow:hidden;background:#f8f5f1;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.78);margin-bottom:22px;display:flex;align-items:center;justify-content:center;padding:20px;aspect-ratio:16/9;cursor:pointer}
+    .heart-feature img{width:100%;height:100%;object-fit:contain;background:#f8f5f1}
+    .gallery-swiper{padding:4px 4px 20px}
+    .gallery-swiper .swiper-slide{border-radius:24px;overflow:hidden;background:white;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.78);aspect-ratio:4/5;cursor:pointer}
+    .gallery-swiper .swiper-slide img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .gallery-swiper .swiper-button-next,.gallery-swiper .swiper-button-prev{color:#fff;width:58px;height:58px;border-radius:999px;background:rgba(0,0,0,.32);backdrop-filter:blur(6px)}
+    .gallery-swiper .swiper-button-next:after,.gallery-swiper .swiper-button-prev:after{font-size:22px;font-weight:800}
+    .gallery-swiper .swiper-pagination{position:relative;bottom:auto;margin-top:14px}
+    .gallery-swiper .swiper-pagination-bullet-active{background:#7d726c}
+    .map-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+    .map-panel{padding:26px;border-radius:24px;background:white;border:1px solid var(--line)}
+    .map-panel h3{margin:0 0 12px;font-size:22px;font-weight:400}
+    .map-list{display:grid;gap:8px;color:var(--muted)}
+    .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .chip-link{display:inline-flex;align-items:center;justify-content:center;padding:12px 15px;border-radius:999px;background:rgba(185,145,123,.12);color:#6d5649;font-weight:700;font-size:14px}
+    .venue-photos{margin-top:18px;display:grid;grid-template-columns:1fr;gap:14px}
+    .venue-photo{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;background:#f6f2ee}
+    .venue-photo img{width:100%;height:auto;object-fit:cover;display:block}
+    .notice-box{padding-top:10px}
+    .notice-list{display:grid;gap:18px;font-size:16px;line-height:1.85;color:#3a322e}
+    .notice-list strong{display:block;margin-bottom:4px;color:#161311;font-size:18px}
+    .account-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;border-radius:24px;background:white;border:1px solid var(--line)}
+    .account-meta small{display:block;color:var(--muted);margin-bottom:4px}
+    .account-meta strong{display:block;font-size:19px}
+    .copy-feedback{margin-top:10px;color:#6d5649;font-size:14px;min-height:22px}
+    .guestbook-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+    .field{width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:white;font-size:15px;font:inherit}
+    textarea.field{min-height:150px;resize:vertical}
+    .form{display:grid;gap:12px}
+    .guestbook-list{padding:24px;border-radius:24px;background:white;border:1px solid var(--line);min-height:260px}
+    .empty{color:var(--muted)}
+    .entry{padding:14px 0;border-bottom:1px solid rgba(78,59,48,.10)}
+    .entry:last-child{border-bottom:none}
+    .entry-head{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;align-items:center}
+    .entry-name{font-weight:700}
+    .entry-date{font-size:12px;color:var(--muted)}
+    .footer{padding:44px 0 56px;text-align:center;color:var(--muted);font-size:14px}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:9999;padding:24px}
+    .lightbox.open{display:flex}
+    .lightbox-single{max-width:min(95vw, 1400px);max-height:92vh;width:auto;height:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);background:#111}
+    .lightbox-swiper{width:min(95vw, 1400px);height:min(92vh, 980px)}
+    .lightbox-swiper .swiper-wrapper{align-items:center}
+    .lightbox-swiper .swiper-slide{display:flex;align-items:center;justify-content:center}
+    .lightbox-swiper .swiper-slide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:18px;background:#111;box-shadow:0 20px 60px rgba(0,0,0,.35);margin:auto}
+    .lightbox-swiper .swiper-button-next,.lightbox-swiper .swiper-button-prev{color:#fff;width:120px;height:120px;margin-top:-60px;text-shadow:0 6px 20px rgba(0,0,0,.6)}
+    .lightbox-swiper .swiper-button-next:after,.lightbox-swiper .swiper-button-prev:after{font-size:96px;font-weight:900}
+    @media (max-width:980px){
+      .hero-card,.map-layout,.guestbook-grid{grid-template-columns:1fr}
+      .hero-photo{min-height:520px}.title{font-size:38px}.couple{font-size:42px}.intro-poem{font-size:24px}
+    }
+    @media (max-width:640px){
+      .wrap{width:min(calc(100% - 20px), var(--max))}
+      .nav{padding:10px 0}.brand{font-size:12px}.nav-links{display:none}
+      .hero{padding:16px 0 22px;min-height:auto}.hero-card{padding:14px;border-radius:24px}.hero-photo{min-height:430px;border-radius:20px}
+      .photo-overlay{padding:24px 18px}.couple{font-size:32px}.title{font-size:30px}.desc{font-size:15px}
+      .info-list{padding:16px;border-radius:18px}.info-item{grid-template-columns:68px 1fr}
+      section{padding:62px 0}h2{font-size:30px}.card{padding:20px}.intro-poem{font-size:20px;line-height:1.8}.heart-feature{aspect-ratio:4/5;padding:14px}
+      .gallery-swiper .swiper-button-next,.gallery-swiper .swiper-button-prev{width:44px;height:44px}
+      .gallery-swiper .swiper-button-next:after,.gallery-swiper .swiper-button-prev:after{font-size:18px}
+      .account-row{align-items:flex-start;flex-direction:column}
+      .notice-list{font-size:15px}.notice-list strong{font-size:17px}
+      .lightbox-swiper{width:100%;height:min(86vh,760px)}
+      .lightbox-swiper .swiper-button-next,.lightbox-swiper .swiper-button-prev{width:72px;height:72px;margin-top:-36px}
+      .lightbox-swiper .swiper-button-next:after,.lightbox-swiper .swiper-button-prev:after{font-size:58px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap nav">
+      <div class="brand">WEDDING INVITATION</div>
+      <div class="nav-links">
+        <a href="#intro">초대합니다</a>
+        <a href="#gallery">갤러리</a>
+        <a href="#location">오시는 길</a>
+        <a href="#account">계좌정보</a>
+        <a href="#guestbook">방명록</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-card">
+        <div class="hero-photo">
+          <div class="hero-slide s1"></div>
+          <div class="hero-slide s2"></div>
+          <div class="hero-slide s3"></div>
+          <div class="photo-overlay">
+            <div class="eyebrow">April 18, Saturday · 4:00 PM</div>
+            <h1 class="couple">Kyoryul Koo<br>& Jisook Kim</h1>
+            <div>명동성당 파밀리아채플</div>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <div class="date-badge">2026년 4월 18일 토요일 오후 4시</div>
+          <div class="title">구교렬 · 김지숙<br>결혼합니다</div>
+          <p class="desc">소중한 분들을 초대합니다.<br>오랜 기다림 속에서 저희 두 사람 한 마음 되어 참된 사랑의 결실을 맺게 되었습니다. 오셔서 축복해 주시면 큰 기쁨이겠습니다.</p>
+          <div class="info-list">
+            <div class="info-item"><div class="label">일시</div><div class="value">2026년 4월 18일 토요일 오후 4시</div></div>
+            <div class="info-item"><div class="label">장소</div><div class="value">명동성당 파밀리아채플</div></div>
+            <div class="info-item"><div class="label">주소</div><div class="value">서울 중구 명동길 66</div></div>
+          </div>
+          <div class="buttons"><a class="btn btn-primary" href="#location">오시는 길 보기</a></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="intro">
+    <div class="wrap">
+      <div class="section-head center"><div class="kicker">Invitation</div><h2>소중한 분들을 초대합니다</h2></div>
+      <div class="card">
+        <div class="intro-poem">오랜 기다림 속에서 저희 두 사람<br>한 마음 되어 <strong>참된 사랑의 결실</strong>을<br>맺게 되었습니다<br><br>오셔서 축복해 주시면<br>큰 기쁨이겠습니다</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Gallery</div><h2>우리의 순간</h2></div>
+      <div class="heart-feature zoom-heart"><img src="images/party.jpg" alt="하트 무늬가 있는 커플 사진"></div>
+      <div class="swiper gallery-swiper" id="gallerySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide gallery-thumb" data-index="0"><img src="images/groom1.jpg" alt="신랑 흑백 사진"></div>
+          <div class="swiper-slide gallery-thumb" data-index="1"><img src="images/groom2.jpg" alt="신랑 흑백 사진"></div>
+          <div class="swiper-slide gallery-thumb" data-index="2"><img src="images/couple_bw_close.jpg" alt="커플 흑백 사진"></div>
+          <div class="swiper-slide gallery-thumb" data-index="3"><img src="images/couple_bw_flowers.jpg" alt="커플 흑백 사진"></div>
+          <div class="swiper-slide gallery-thumb" data-index="4"><img src="images/couple_wall.jpg" alt="커플 컬러 사진"></div>
+          <div class="swiper-slide gallery-thumb" data-index="5"><img src="images/main.jpg" alt="커플 컬러 사진"></div>
+          <div class="swiper-slide gallery-thumb" data-index="6"><img src="images/kids.jpg" alt="어릴 적 사진"></div>
+          <div class="swiper-slide gallery-thumb" data-index="7"><img src="images/garden_fun.jpg" alt="재미있는 커플 사진"></div>
+                  </div>
+        <div class="swiper-button-prev gallery-prev"></div>
+        <div class="swiper-button-next gallery-next"></div>
+        <div class="swiper-pagination gallery-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="location">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Location</div><h2>오시는 길</h2><p class="sub">명동성당 파밀리아채플 · 서울 중구 명동길 66</p></div>
+      <div class="card">
+        <div class="map-layout">
+          <div class="map-panel">
+            <h3>예식장 안내</h3>
+            <div class="map-list">
+              <div><strong>명동성당 파밀리아채플</strong></div>
+              <div>서울 중구 명동길 66</div>
+              <div>2026년 4월 18일 토요일 오후 4시</div>
+            </div>
+            <div class="chips">
+              <a class="chip-link" target="_blank" rel="noopener noreferrer" href="https://map.naver.com/p/search/%EB%AA%85%EB%8F%99%EC%84%B1%EB%8B%B9%20%ED%8C%8C%EB%B0%80%EB%A6%AC%EC%95%84%EC%B1%84%ED%94%8C">네이버지도</a>
+              <a class="chip-link" target="_blank" rel="noopener noreferrer" href="https://map.kakao.com/?q=%EB%AA%85%EB%8F%99%EC%84%B1%EB%8B%B9%20%ED%8C%8C%EB%B0%80%EB%A6%AC%EC%95%84%EC%B1%84%ED%94%8C">카카오맵</a>
+            </div>
+            <div class="venue-photos">
+              <div class="venue-photo zoom-heart"><img src="images/venue_map.jpg" alt="예식장 교통 안내도"></div>
+              <div class="venue-photo zoom-heart"><img src="images/venue_view.jpg" alt="파밀리아 채플 전경"></div>
+            </div>
+          </div>
+          <div class="map-panel">
+            <h3>안내</h3>
+            <div class="notice-box">
+              <div class="notice-list">
+                <div><strong>1. 화환</strong>성당 방침에 따라 축하 화환은 정중히 사양합니다.<br>감사한 마음만 받겠습니다.</div>
+                <div><strong>2. 쌀 화환</strong>대신 쌀 화환을 보내주실 경우, 예식 후 명동성당에<br>기부하여 이웃과 나눔으로 함께 하겠습니다.<br>(거치대 없이 쌀과 리본만 반입 가능)</div>
+                <div><strong>3. 주차</strong>당일 주차는 불가하오니 대중교통 이용에 깊은 양해를<br>부탁드립니다.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="account">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Account</div><h2>마음 전하실 곳</h2><p class="sub">따뜻한 축하의 마음만으로도 충분히 감사드립니다.</p></div>
+      <div class="card">
+        <div class="account-row">
+          <div class="account-meta"><small>신랑 구교렬</small><strong>우리은행 1002-936-471220</strong></div>
+          <button class="btn btn-primary" id="copyAccountBtn" type="button">복사하기</button>
+        </div>
+        <div class="copy-feedback" id="copyFeedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guestbook">
+    <div class="wrap">
+      <div class="section-head"><div class="kicker">Guestbook</div><h2>방명록</h2></div>
+      <div class="card">
+        <div class="guestbook-grid">
+          <form class="form" id="guestbookForm">
+            <input class="field" id="guestName" type="text" maxlength="20" placeholder="이름" required />
+            <textarea class="field" id="guestMessage" maxlength="200" placeholder="축하 메시지를 남겨주세요" required></textarea>
+            <button class="btn btn-primary" type="submit">댓글 남기기</button>
+          </form>
+          <div class="guestbook-list">
+            <h3>남겨주신 마음</h3>
+            <div id="guestbookEntries" class="empty">첫 번째 축하 메시지를 남겨 주세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">구교렬 ♥ 김지숙<br/>함께해 주셔서 감사합니다</footer>
+
+  <div class="lightbox" id="heartLightbox">
+    <img class="lightbox-single" id="heartLightboxImg" src="" alt="확대 이미지">
+  </div>
+
+  <div class="lightbox" id="galleryLightbox">
+    <div class="swiper lightbox-swiper" id="lightboxSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="images/groom1.jpg" alt="신랑 흑백 사진"></div>
+        <div class="swiper-slide"><img src="images/groom2.jpg" alt="신랑 흑백 사진"></div>
+        <div class="swiper-slide"><img src="images/couple_bw_close.jpg" alt="커플 흑백 사진"></div>
+        <div class="swiper-slide"><img src="images/couple_bw_flowers.jpg" alt="커플 흑백 사진"></div>
+        <div class="swiper-slide"><img src="images/couple_wall.jpg" alt="커플 컬러 사진"></div>
+        <div class="swiper-slide"><img src="images/main.jpg" alt="커플 컬러 사진"></div>
+        <div class="swiper-slide"><img src="images/kids.jpg" alt="어릴 적 사진"></div>
+        <div class="swiper-slide"><img src="images/garden_fun.jpg" alt="재미있는 커플 사진"></div>
+              </div>
+      <div class="swiper-button-prev lightbox-prev"></div>
+      <div class="swiper-button-next lightbox-next"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    const accountText = "우리은행 1002-936-471220 구교렬";
+    const copyBtn = document.getElementById("copyAccountBtn");
+    const copyFeedback = document.getElementById("copyFeedback");
+    copyBtn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(accountText); copyFeedback.textContent = "계좌번호가 복사되었습니다."; }
+      catch (e) { copyFeedback.textContent = "복사에 실패했습니다. 직접 복사해 주세요: " + accountText; }
+    });
+
+    const STORAGE_KEY = "wedding_guestbook_kyoryul_jisook";
+    const form = document.getElementById("guestbookForm");
+    const nameInput = document.getElementById("guestName");
+    const messageInput = document.getElementById("guestMessage");
+    const entriesBox = document.getElementById("guestbookEntries");
+
+    function escapeHtml(str) {
+      return str.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+    }
+    function getEntries() { try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : []; } catch (e) { return []; } }
+    function saveEntries(entries) { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
+    function renderEntries() {
+      const entries = getEntries();
+      if (!entries.length) { entriesBox.className = "empty"; entriesBox.textContent = "첫 번째 축하 메시지를 남겨 주세요."; return; }
+      entriesBox.className = "";
+      entriesBox.innerHTML = entries.slice().reverse().map(entry => `
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-name">${escapeHtml(entry.name)}</div>
+            <div class="entry-date">${escapeHtml(entry.date)}</div>
+          </div>
+          <div>${escapeHtml(entry.message).replaceAll("\n","<br>")}</div>
+        </div>`).join("");
+    }
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = nameInput.value.trim(); const message = messageInput.value.trim();
+      if (!name || !message) return;
+      const entries = getEntries();
+      entries.push({ name, message, date: new Date().toLocaleString("ko-KR", { year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit" }) });
+      saveEntries(entries); form.reset(); renderEntries();
+    });
+    renderEntries();
+
+    const gallerySwiper = new Swiper("#gallerySwiper", {
+      slidesPerView: 1.2, spaceBetween: 16, grabCursor: true,
+      navigation: { nextEl: ".gallery-next", prevEl: ".gallery-prev" },
+      pagination: { el: ".gallery-pagination", clickable: true },
+      breakpoints: { 640: { slidesPerView: 2.2 }, 980: { slidesPerView: 3.2 } }
+    });
+
+    const lightboxSwiper = new Swiper("#lightboxSwiper", {
+      slidesPerView: 1, centeredSlides: true, grabCursor: true,
+      navigation: { nextEl: ".lightbox-next", prevEl: ".lightbox-prev" },
+      keyboard: { enabled: true }
+    });
+
+    const galleryLightbox = document.getElementById("galleryLightbox");
+    const heartLightbox = document.getElementById("heartLightbox");
+    const heartLightboxImg = document.getElementById("heartLightboxImg");
+
+    document.querySelectorAll(".gallery-thumb").forEach((item) => {
+      item.addEventListener("click", () => {
+        const index = Number(item.dataset.index || 0);
+        galleryLightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        lightboxSwiper.slideTo(index, 0);
+        lightboxSwiper.update();
+      });
+    });
+
+    document.querySelectorAll(".zoom-heart").forEach((item) => {
+      item.addEventListener("click", () => {
+        const i = item.querySelector("img"); if (!i) return;
+        heartLightboxImg.src = i.src; heartLightboxImg.alt = i.alt || "확대 이미지";
+        heartLightbox.classList.add("open"); document.body.style.overflow = "hidden";
+      });
+    });
+
+    function closeAll() {
+      galleryLightbox.classList.remove("open");
+      heartLightbox.classList.remove("open");
+      heartLightboxImg.src = "";
+      document.body.style.overflow = "";
+    }
+
+    // 재클릭 시 닫기
+    galleryLightbox.querySelectorAll(".swiper-slide img").forEach((img) => {
+      img.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeAll();
+      });
+    });
+    heartLightboxImg.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeAll();
+    });
+
+    // 화살표 클릭은 닫힘 방지
+    galleryLightbox.querySelectorAll(".swiper-button-next, .swiper-button-prev").forEach((btn) => {
+      btn.addEventListener("click", (e) => e.stopPropagation());
+    });
+
+    galleryLightbox.addEventListener("click", (e) => { if (e.target === galleryLightbox) closeAll(); });
+    heartLightbox.addEventListener("click", (e) => { if (e.target === heartLightbox) closeAll(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+  </script>
+</body>
+</html>
