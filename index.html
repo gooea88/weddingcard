@@ -52,7 +52,7 @@
     .info-item .value{font-size:16px;font-weight:700}
     .buttons{display:flex;gap:10px;flex-wrap:wrap}
     .btn{appearance:none;border:none;cursor:pointer;padding:14px 18px;border-radius:16px;font-size:15px;font-weight:700;transition:.18s ease;text-align:center;font-family:inherit}
-    .btn-primary{background:var(--ink);color:white;box-shadow:0 10px 24px rgba(43,36,33,.12)}
+    .btn-primary{background:var(--ink);color:white;box-shadow:0 10px 24px rgba(43,36,33,.12)} .btn:hover{transform:translateY(-1px)}
     section{padding:86px 0}
     .section-head{margin-bottom:28px}
     .section-head.center{text-align:center}
@@ -137,7 +137,7 @@
         <a href="#intro">초대합니다</a>
         <a href="#gallery">갤러리</a>
         <a href="#location">오시는 길</a>
-        <a href="#account">계좌정보</a>
+        <a href="#account">마음 전하실 곳</a>
         <a href="#guestbook">방명록</a>
       </div>
     </div>
@@ -152,14 +152,15 @@
           <div class="hero-slide s3"></div>
           <div class="photo-overlay">
             <div class="eyebrow">April 18, Saturday · 4:00 PM</div>
-            <h1 class="couple">Kyoryul Koo<br>& Jisook Kim</h1>
+            <h1 class="couple">구교렬<br>♥<br>김지숙</h1>
+            <div style="font-size:14px;opacity:.9;margin-bottom:6px;">KYORYUL KOO &amp; JISOOK KIM</div>
             <div>명동성당 파밀리아채플</div>
           </div>
         </div>
         <div class="hero-copy">
           <div class="date-badge">2026년 4월 18일 토요일 오후 4시</div>
           <div class="title">구교렬 · 김지숙<br>결혼합니다</div>
-          <p class="desc">소중한 분들을 초대합니다.<br>오랜 기다림 속에서 저희 두 사람 한 마음 되어 참된 사랑의 결실을 맺게 되었습니다. 오셔서 축복해 주시면 큰 기쁨이겠습니다.</p>
+          
           <div class="info-list">
             <div class="info-item"><div class="label">일시</div><div class="value">2026년 4월 18일 토요일 오후 4시</div></div>
             <div class="info-item"><div class="label">장소</div><div class="value">명동성당 파밀리아채플</div></div>
@@ -227,9 +228,9 @@
             <h3>안내</h3>
             <div class="notice-box">
               <div class="notice-list">
-                <div><strong>1. 화환</strong>성당 방침에 따라 축하 화환은 정중히 사양합니다.<br>감사한 마음만 받겠습니다.</div>
-                <div><strong>2. 쌀 화환</strong>대신 쌀 화환을 보내주실 경우, 예식 후 명동성당에<br>기부하여 이웃과 나눔으로 함께 하겠습니다.<br>(거치대 없이 쌀과 리본만 반입 가능)</div>
-                <div><strong>3. 주차</strong>당일 주차는 불가하오니 대중교통 이용에 깊은 양해를<br>부탁드립니다.</div>
+                <div><strong>1. 화환</strong><div>성당 방침에 따라 축하 화환은 정중히 사양합니다.<br>감사한 마음만 받겠습니다.</div></div>
+                <div><strong>2. 쌀 화환</strong><div>대신 쌀 화환을 보내주실 경우, 예식 후 명동성당에<br>기부하여 이웃과 나눔으로 함께 하겠습니다.<br>(거치대 없이 쌀과 리본만 반입 가능)</div></div>
+                <div><strong>3. 주차</strong><div>당일 주차는 불가하오니 대중교통 이용에 깊은 양해를<br>부탁드립니다.</div></div>
               </div>
             </div>
           </div>
@@ -243,7 +244,7 @@
       <div class="section-head"><div class="kicker">Account</div><h2>마음 전하실 곳</h2><p class="sub">따뜻한 축하의 마음만으로도 충분히 감사드립니다.</p></div>
       <div class="card">
         <div class="account-row">
-          <div class="account-meta"><small>신랑 구교렬</small><strong>우리은행 1002-936-471220</strong></div>
+          <div class="account-meta"><small>신랑 구교렬</small><strong>우리은행</strong><div style="margin-top:4px;font-size:18px;font-weight:700;">1002-936-471220</div></div>
           <button class="btn btn-primary" id="copyAccountBtn" type="button">복사하기</button>
         </div>
         <div class="copy-feedback" id="copyFeedback"></div>
@@ -263,7 +264,7 @@
           </form>
           <div class="guestbook-list">
             <h3>남겨주신 마음</h3>
-            <div id="guestbookEntries" class="empty">첫 번째 축하 메시지를 남겨 주세요.</div>
+            <div id="guestbookEntries" class="empty">축복의 마음을 남겨주시면 감사히 간직하겠습니다.</div>
           </div>
         </div>
       </div>
@@ -316,7 +317,7 @@
     function saveEntries(entries) { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
     function renderEntries() {
       const entries = getEntries();
-      if (!entries.length) { entriesBox.className = "empty"; entriesBox.textContent = "첫 번째 축하 메시지를 남겨 주세요."; return; }
+      if (!entries.length) { entriesBox.className = "empty"; entriesBox.textContent = "축복의 마음을 남겨주시면 감사히 간직하겠습니다."; return; }
       entriesBox.className = "";
       entriesBox.innerHTML = entries.slice().reverse().map(entry => `
         <div class="entry">
@@ -398,6 +399,10 @@
 
     galleryLightbox.addEventListener("click", (e) => { if (e.target === galleryLightbox) closeAll(); });
     heartLightbox.addEventListener("click", (e) => { if (e.target === heartLightbox) closeAll(); });
+    document.querySelectorAll("#lightboxSwiper .swiper-slide img").forEach((img) => {
+      img.addEventListener("click", (e) => { e.stopPropagation(); closeAll(); });
+    });
+    heartLightboxImg.addEventListener("click", (e) => { e.stopPropagation(); closeAll(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
   </script>
 </body>
